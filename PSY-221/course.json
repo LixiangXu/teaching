@@ -1,0 +1,578 @@
+{
+  "code": "PSY 221",
+  "title": "Cognitive Psychology",
+  "term": "Fall 2026",
+  "institution": "Wake Forest University",
+  "instructor": "Dr. Lixiang Xu",
+  "summary": "How the mind works, from perception and attention through memory, language and imagery to decision-making, problem solving and emotion. Each week you take part in an online behavioral experiment, analyze your own data and write a short lab report, and a semester-long Cognitive Lens project applies the course's ideas to an everyday moment caught on video.",
+  "objectives": [
+    {
+      "title": "Core concepts",
+      "text": "Master the foundational theories of perception, attention, memory, language and decision-making."
+    },
+    {
+      "title": "Experimental logic",
+      "text": "Learn how behavioral experiments and physiological recordings measure hidden mental processes."
+    },
+    {
+      "title": "Synthesize & apply",
+      "text": "Apply theories and your own lab findings to everyday human experience."
+    }
+  ],
+  "links": {
+    "syllabusSlides": "slides/syllabus.html",
+    "syllabusPdf": "Syllabus_PSY221A_2026Fall.pdf",
+    "labs": "https://lixiangxu.github.io/Cognitive-Psychology-labs/",
+    "home": "https://lixiangxu.github.io/courses.html"
+  },
+  "labUrl": "https://lixiangxu.github.io/Cognitive-Psychology-labs/lab.html?id={id}",
+  "lectures": [
+    {
+      "n": 1,
+      "file": "Lec01_Intro_Cog.html",
+      "unit": "Perception & Attention",
+      "title": "Introduction to Cognitive Psychology",
+      "subtitle": "What, why and how",
+      "summary": "What cognitive psychology studies, why the mind is worth studying, and how researchers measure invisible mental processes through behavior, the brain and the body.",
+      "labs": [
+        {
+          "id": "donders",
+          "label": "Donders' Reaction Time Task"
+        }
+      ],
+      "quizzes": []
+    },
+    {
+      "n": 2,
+      "file": "Lec02_NeuralRepersentation.html",
+      "unit": "Perception & Attention",
+      "title": "Cognitive Neuroscience",
+      "subtitle": "Neural Representation",
+      "summary": "How neurons signal with spikes and firing rates, what the fMRI BOLD signal tracks, and how feature detectors and hierarchical processing build representations.",
+      "labs": [
+        {
+          "id": "brain3d",
+          "label": "3D Brain Viewer"
+        }
+      ],
+      "quizzes": []
+    },
+    {
+      "n": 3,
+      "file": "Lec03_NeuralNetworks.html",
+      "unit": "Perception & Attention",
+      "title": "Cognitive Neuroscience",
+      "subtitle": "Brain Networks",
+      "summary": "From localized function and double dissociations to distributed processing: structural and functional connectivity and the brain's major large-scale networks.",
+      "labs": [],
+      "quizzes": []
+    },
+    {
+      "n": 4,
+      "file": "Lec04_Nature_of_Perception.html",
+      "unit": "Perception & Attention",
+      "title": "Perception",
+      "subtitle": "Nature and Theories of Perception",
+      "summary": "Why seeing is hard, how bottom-up and top-down processing combine, and how Gestalt laws, regularities in the world and Bayesian inference shape what we perceive.",
+      "labs": [],
+      "quizzes": []
+    },
+    {
+      "n": 5,
+      "file": "Lec05_Perception_in_Action.html",
+      "unit": "Perception & Attention",
+      "title": "Perception",
+      "subtitle": "Perception in Action",
+      "summary": "Perception for action: depth cues for reaching and moving, Gibson's affordances, body ownership and virtual reality, the two visual streams and mirror neurons.",
+      "labs": [],
+      "quizzes": []
+    },
+    {
+      "n": 6,
+      "file": "Lec06_Attention_as_Information_Processing.html",
+      "unit": "Perception & Attention",
+      "title": "Attention",
+      "subtitle": "Attention as Information Processing",
+      "summary": "Early versus late selection, load theory, voluntary and reflexive attention, eye movements, and how attention changes perception and activity in the brain.",
+      "labs": [
+        {
+          "id": "lab2",
+          "label": "Lab 2 · Stroop Effect"
+        }
+      ],
+      "quizzes": []
+    },
+    {
+      "n": 7,
+      "file": "Lec07_Attention_Selection_and_Distraction.html",
+      "unit": "Perception & Attention",
+      "title": "Attention Selection and Distraction",
+      "subtitle": "Multitasking, Real-World Distraction, and the Binding Problem",
+      "summary": "Automaticity and divided attention, distracted driving and mind wandering, inattentional and change blindness, and feature integration theory.",
+      "labs": [
+        {
+          "id": "lab1",
+          "label": "Lab 1 · Feature Search"
+        }
+      ],
+      "quizzes": []
+    },
+    {
+      "n": 8,
+      "file": "Lec08_ShortTerm_and_SensoryMemory.html",
+      "unit": "Memory",
+      "title": "Short-Term & Sensory Memory",
+      "subtitle": "The Modal Model, Iconic/Echoic Stores, and the Limits of Short-Term Storage",
+      "summary": "The modal model, iconic and echoic memory, decay versus interference, the serial position curve, capacity limits and chunking.",
+      "labs": [],
+      "quizzes": []
+    },
+    {
+      "n": 9,
+      "file": "Lec09_WorkingMemory_and_ExecutiveControl.html",
+      "unit": "Memory",
+      "title": "Working Memory & Executive Control",
+      "subtitle": "Baddeley's Multi-Component Model, the Prefrontal Cortex, and Individual Differences in Capacity",
+      "summary": "Baddeley's multi-component model, measuring working memory capacity, the prefrontal cortex, and why capacity differs between people.",
+      "labs": [
+        {
+          "id": "lab3",
+          "label": "Lab 3 · Spatial Span & N-Back"
+        }
+      ],
+      "quizzes": []
+    },
+    {
+      "n": 10,
+      "file": "Lec10_LongTermMemoryStructure.html",
+      "unit": "Memory",
+      "title": "Long-Term Memory: Structure",
+      "subtitle": "STM vs. LTM, Episodic & Semantic Memory, Future Simulation, and Implicit Memory",
+      "summary": "Short- versus long-term memory, episodic and semantic memory, imagining the future, and implicit memory: skills, priming and conditioning.",
+      "labs": [],
+      "quizzes": []
+    },
+    {
+      "n": 11,
+      "file": "Lec11_LongTermMemory_Encoding_and_Retrieval.html",
+      "unit": "Memory",
+      "title": "Long-Term Memory: Encoding & Retrieval",
+      "subtitle": "Memory Codes, Encoding Mechanisms, Study Science, and Retrieval Matching",
+      "summary": "Levels of processing, study strategies that work (generating, self-testing, spacing), illusions of learning, and why retrieval depends on matching cues.",
+      "labs": [
+        {
+          "id": "lab4",
+          "label": "Lab 4 · Generation Effect"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Connecting Examples, Memory Codes, and Processing Depth",
+          "slide": "quiz-1-connecting-examples-memory-codes-and-processing-depth"
+        },
+        {
+          "title": "Quiz 2: Encoding Mechanisms & Study Science",
+          "slide": "quiz-2-encoding-mechanisms-study-science"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "file": "Lec12_EverydayMemory_and_Memory_Consolidation.html",
+      "unit": "Memory",
+      "title": "Everyday Memory & Memory Consolidation",
+      "subtitle": "Autobiographical Memory, Emotion, Consolidation, and Reconsolidation",
+      "summary": "Autobiographical memory and the reminiscence bump, flashbulb memories, emotion and memory, consolidation during sleep, and reconsolidation.",
+      "labs": [],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Boosting Consolidation",
+          "slide": "quiz-1-boosting-consolidation"
+        },
+        {
+          "title": "Quiz 2: Match the Memory Concept",
+          "slide": "quiz-2-match-the-memory-concept"
+        },
+        {
+          "title": "Quiz 3: True or False?",
+          "slide": "quiz-3-true-or-false"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "file": "Lec13_Misinformation_and_Eyewitness_Testimony.html",
+      "unit": "Memory",
+      "title": "Everyday Memory & Memory Errors",
+      "subtitle": "Constructive Memory, Misinformation, and Eyewitness Testimony",
+      "summary": "Memory as reconstruction: source errors, the illusory truth effect, schemas, false memories, misinformation, eyewitness testimony, amnesia and dementia.",
+      "labs": [
+        {
+          "id": "lab5",
+          "label": "Lab 5 · DRM False Memory"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: The News Post",
+          "slide": "quiz-1-the-news-post"
+        },
+        {
+          "title": "Quiz 2: Match the Memory Error",
+          "slide": "quiz-2-match-the-memory-error"
+        },
+        {
+          "title": "Quiz 3: After the Crash",
+          "slide": "quiz-3-after-the-crash"
+        },
+        {
+          "title": "Quiz 4: True or False?",
+          "slide": "quiz-4-true-or-false"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "file": "Lec14_Categorization_Theories_and_Behavior.html",
+      "unit": "Knowledge, Imagery & Language",
+      "title": "Conceptual Knowledge",
+      "subtitle": "Categorization: From Rules to Expertise",
+      "summary": "Definitions, prototypes, exemplars and theories as ways to categorize; why the basic level is special; and how expertise reshapes categories.",
+      "labs": [
+        {
+          "id": "lab6",
+          "label": "Lab 6 · Dot Pattern Category"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: The Kiwi",
+          "slide": "quiz-1-the-kiwi"
+        },
+        {
+          "title": "Quiz 2: Match the Approach",
+          "slide": "quiz-2-match-the-approach"
+        },
+        {
+          "title": "Quiz 3: The Raccoon Surgery",
+          "slide": "quiz-3-the-raccoon-surgery"
+        },
+        {
+          "title": "Quiz 4: True or False?",
+          "slide": "quiz-4-true-or-false"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "file": "Lec15_Category_in_AI_and_Brain_Models.html",
+      "unit": "Knowledge, Imagery & Language",
+      "title": "Conceptual Knowledge",
+      "subtitle": "Concepts in Networks, AI, and the Brain",
+      "summary": "Semantic networks, connectionist models and word embeddings, multimodal AI, and how the brain stores concepts in a hub-and-spoke system.",
+      "labs": [],
+      "quizzes": [
+        {
+          "title": "Quiz 1: The Sedan Network",
+          "slide": "quiz-1-the-sedan-network"
+        },
+        {
+          "title": "Quiz 2: Lemon and Sour",
+          "slide": "quiz-2-lemon-and-sour"
+        },
+        {
+          "title": "Quiz 3: The Fruit Network",
+          "slide": "quiz-3-the-fruit-network"
+        },
+        {
+          "title": "Quiz 4: Match the Evidence",
+          "slide": "quiz-4-match-the-evidence"
+        },
+        {
+          "title": "Quiz 5: True or False?",
+          "slide": "quiz-5-true-or-false"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "file": "Lec16_VisualImagery.html",
+      "unit": "Knowledge, Imagery & Language",
+      "title": "Visual Imagery",
+      "subtitle": "Pictures in the Mind: Debate, Brain, and Memory",
+      "summary": "The imagery debate, mental rotation and scanning, aphantasia, shared brain areas for seeing and imagining, and cognitive maps.",
+      "labs": [
+        {
+          "id": "lab7",
+          "label": "Lab 7 · Visual Imagery"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Pictures or Propositions?",
+          "slide": "quiz-1-pictures-or-propositions"
+        },
+        {
+          "title": "Quiz 2: Two Kinds of Imagery",
+          "slide": "quiz-2-two-kinds-of-imagery"
+        },
+        {
+          "title": "Quiz 3: Match the Evidence",
+          "slide": "quiz-3-match-the-evidence"
+        },
+        {
+          "title": "Quiz 4: True or False?",
+          "slide": "quiz-4-true-or-false"
+        },
+        {
+          "title": "Quiz 5: Atlanta or Detroit?",
+          "slide": "quiz-5-atlanta-or-detroit"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "file": "Lec17_LanguageBehavioral_CognitiveProcessing.html",
+      "unit": "Knowledge, Imagery & Language",
+      "title": "Language",
+      "subtitle": "Behavioral and Cognitive Processing: Sounds, Words, and Sentences",
+      "summary": "From speech sounds to sentences: speech perception, word frequency, lexical ambiguity, garden-path sentences, and the N400 and P600.",
+      "labs": [],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Same /k/, Different Sounds",
+          "slide": "quiz-1-same-k-different-sounds"
+        },
+        {
+          "title": "Quiz 2: Name the Concept",
+          "slide": "quiz-2-name-the-concept"
+        },
+        {
+          "title": "Quiz 3: The Seal Sentence",
+          "slide": "quiz-3-the-seal-sentence"
+        },
+        {
+          "title": "Quiz 4: What Has the Frosting?",
+          "slide": "quiz-4-what-has-the-frosting"
+        },
+        {
+          "title": "Quiz 5: Eyes Ahead of the Words",
+          "slide": "quiz-5-eyes-ahead-of-the-words"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "file": "Lec18_LanguageBrain.html",
+      "unit": "Knowledge, Imagery & Language",
+      "title": "Language",
+      "subtitle": "Language Comprehension, in Communication, and on the Brain",
+      "summary": "Inferences and situation models, language and thought, common ground in conversation, bilingualism, and language in the brain and in LLMs.",
+      "labs": [
+        {
+          "id": "defuse-the-bomb",
+          "label": "Defuse the Bomb"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Name the Concept",
+          "slide": "quiz-1-name-the-concept"
+        },
+        {
+          "title": "Quiz 2: Name the Concept (II)",
+          "slide": "quiz-2-name-the-concept-ii"
+        },
+        {
+          "title": "Quiz 3: Two Siblings, Two Outcomes",
+          "slide": "quiz-3-two-siblings-two-outcomes"
+        },
+        {
+          "title": "Quiz 4: The Bilingual Grandmother",
+          "slide": "quiz-4-the-bilingual-grandmother"
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "file": "Lec19_ProblemSolving.html",
+      "unit": "Thinking & Deciding",
+      "title": "Problem Solving",
+      "subtitle": "Representation, Search, Analogy, and Expertise",
+      "summary": "How representation shapes problem solving: insight and fixation, problem solving as search, solving by analogy, and expertise.",
+      "labs": [
+        {
+          "id": "push-the-box",
+          "label": "Push the Box"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Name the Concept",
+          "slide": "quiz-1-name-the-concept"
+        },
+        {
+          "title": "Quiz 2: The Week-Old Story",
+          "slide": "quiz-2-the-week-old-story"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "file": "Lec20_Creativity.html",
+      "unit": "Thinking & Deciding",
+      "title": "Creativity",
+      "subtitle": "From Ideas to Brain Networks",
+      "summary": "Divergent thinking, invention by analogy, brainstorming with people and AI, incubation and mind wandering, and the brain networks of creativity.",
+      "labs": [
+        {
+          "id": "lab8",
+          "label": "Lab 8 · Remote Associates Test"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Name the Concept",
+          "slide": "quiz-1-name-the-concept"
+        },
+        {
+          "title": "Quiz 2: Three Networks",
+          "slide": "quiz-2-three-networks"
+        },
+        {
+          "title": "Quiz 3: Before the Brainstorm",
+          "slide": "quiz-3-before-the-brainstorm"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "file": "Lec21_Judgment_and_Reasoning.html",
+      "unit": "Thinking & Deciding",
+      "title": "Judgment and Reasoning",
+      "subtitle": "Heuristics, Biases, and Logic",
+      "summary": "Heuristics and biases in judgment, Bayesian reasoning, syllogisms and mental models, and conditional reasoning in the Wason task.",
+      "labs": [],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Name the Concept",
+          "slide": "quiz-1-name-the-concept"
+        },
+        {
+          "title": "Quiz 2: Valid or True?",
+          "slide": "quiz-2-valid-or-true"
+        },
+        {
+          "title": "Quiz 3: The Tutoring Center",
+          "slide": "quiz-3-the-tutoring-center"
+        },
+        {
+          "title": "Quiz 4: The Phishing Filter",
+          "slide": "quiz-4-the-phishing-filter"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "file": "Lec22_DecisionMaking.html",
+      "unit": "Thinking & Deciding",
+      "title": "Decision Making",
+      "subtitle": "Value, Mechanisms, and Measures",
+      "summary": "Utility and its violations, delay discounting, learned value and dopamine, emotion and social preferences, framing and prospect theory, and tracking a choice as it forms.",
+      "labs": [
+        {
+          "id": "lab9",
+          "label": "Lab 9 · Risk Preference"
+        },
+        {
+          "id": "beat-the-bot",
+          "label": "Beat the Bot"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quick Quiz: Which Driver Changed?",
+          "slide": "quick-quiz-which-driver-changed"
+        },
+        {
+          "title": "Quiz 1: Name the Concept",
+          "slide": "quiz-1-name-the-concept"
+        },
+        {
+          "title": "Quiz 2: The Curved Path",
+          "slide": "quiz-2-the-curved-path"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "file": "Lec23_Emotion.html",
+      "unit": "Emotion & the Decoded Mind",
+      "title": "Emotion",
+      "subtitle": "States, Measures, and Effects",
+      "summary": "Defining and measuring emotion, how things acquire value, emotion's effects on attention, memory and choice, the amygdala, and reappraisal.",
+      "labs": [
+        {
+          "id": "lab10",
+          "label": "Lab 10 · Emotional Stroop"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Which Is It?",
+          "slide": "quiz-1-which-is-it"
+        },
+        {
+          "title": "Quiz 2: By Ear Alone",
+          "slide": "quiz-2-by-ear-alone"
+        },
+        {
+          "title": "Quiz 3: Learning and Choosing",
+          "slide": "quiz-3-learning-and-choosing"
+        },
+        {
+          "title": "Quiz 4: The Fear Center?",
+          "slide": "quiz-4-the-fear-center"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "file": "Lec24_Decoding.html",
+      "unit": "Emotion & the Decoded Mind",
+      "title": "Decoding the Mind",
+      "subtitle": "From Brain Patterns to Generative Models",
+      "summary": "Encoding versus decoding, reading attention, memory and decisions from brain activity, four recipes for building a decoder, and mental privacy.",
+      "labs": [
+        {
+          "id": "encode-decode",
+          "label": "Encode / Decode"
+        }
+      ],
+      "quizzes": [
+        {
+          "title": "Quiz 1: Which Stage?",
+          "slide": "quiz-1-which-stage"
+        },
+        {
+          "title": "Quiz 2: The Red Car",
+          "slide": "quiz-2-the-red-car"
+        },
+        {
+          "title": "Quiz 3: The Smell Lab",
+          "slide": "quiz-3-the-smell-lab"
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "file": "Lec25_BCI.html",
+      "unit": "Emotion & the Decoded Mind",
+      "title": "Brain–Computer Interfaces",
+      "subtitle": "From Reading the Brain to Changing It",
+      "summary": "From decoders to interfaces: speech implants and sensory prostheses, stimulation that changes perception, attention and memory, and the ethics of BCIs.",
+      "labs": [],
+      "quizzes": []
+    }
+  ]
+}

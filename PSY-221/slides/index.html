@@ -8,48 +8,152 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap">
+  <script>
+    // Same theme as the homepage (same origin, so the saved choice is shared).
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <!--
-    Slide index for one course folder. It lists every .html deck in this folder automatically
-    (via the GitHub API), so a newly rendered Quarto deck appears here once it's pushed.
-    The same file works in any course's slides/ folder: copy it as is.
-    Order: the syllabus first, then the other decks by file name (Lec01, Lec02, ...).
+    Slide index for one course folder (copy it as is into any course's slides/ folder).
+
+    With a ../course.json manifest it shows the course summary, learning objectives and one card
+    per lecture (summary, lab links, quiz links). A lecture whose deck isn't posted yet shows
+    "Slides coming soon" and appears automatically once its .html file is pushed.
+    Without a manifest it falls back to listing every .html deck in this folder via the GitHub API.
   -->
   <style>
-    :root { --bg:#f7f4ee; --surface:#fffdf9; --ink:#141a2e; --ink2:#3a4157; --muted:#6b7085; --line:rgba(20,26,46,.1); --accent:#a8772f; --soft:rgba(168,119,47,.12); --teal:#2c6a6e; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#0c1020; --surface:#151b30; --ink:#ece7dc; --ink2:#c5c2bb; --muted:#8f93a6; --line:rgba(236,231,220,.1); --accent:#d9a75a; --soft:rgba(217,167,90,.14); --teal:#6fb7b8; } }
+    :root { --bg:#f7f4ee; --surface:#fffdf9; --surface2:#f1ece2; --ink:#141a2e; --ink2:#3a4157; --muted:#6b7085; --line:rgba(20,26,46,.1);
+      --accent:#a8772f; --soft:rgba(168,119,47,.12); --teal:#2c6a6e; --tealsoft:rgba(44,106,110,.1); --shadow:rgba(20,26,46,.35); }
+    [data-theme="dark"] { --bg:#0c1020; --surface:#151b30; --surface2:#1b2239; --ink:#ece7dc; --ink2:#c5c2bb; --muted:#8f93a6; --line:rgba(236,231,220,.1);
+      --accent:#d9a75a; --soft:rgba(217,167,90,.14); --teal:#6fb7b8; --tealsoft:rgba(111,183,184,.12); --shadow:rgba(0,0,0,.6); }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { margin: 0; font: 16px/1.6 Inter, system-ui, sans-serif; color: var(--ink2); background: var(--bg);
-      background-image: radial-gradient(900px 500px at 90% -10%, var(--soft), transparent 60%); min-height: 100vh; }
-    main { max-width: 780px; margin: 0 auto; padding: 64px 24px 80px; }
+      background-image: radial-gradient(1000px 560px at 88% -8%, var(--soft), transparent 60%), radial-gradient(800px 500px at -10% 30%, var(--tealsoft), transparent 60%);
+      background-attachment: fixed; min-height: 100vh; transition: background-color .3s, color .3s; }
+    a { color: inherit; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- top bar ---------- */
+    .bar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: .88rem; }
+    .bar a { color: var(--muted); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+    .bar a:hover { color: var(--accent); }
+    .theme { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+    .theme svg { width: 18px; height: 18px; }
+    [data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
+
+    /* ---------- headline ---------- */
+    header.hero { padding: 40px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 32px; align-items: start; }
     .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-    h1 { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--ink); margin: 8px 0 6px; line-height: 1.1; }
+    h1 { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: clamp(2.5rem, 6vw, 3.8rem); color: var(--ink); margin: 8px 0 14px; line-height: 1.05; }
     h1 em { color: var(--accent); }
-    .sub { color: var(--muted); margin: 0 0 36px; }
-    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    a.deck { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none;
-      box-shadow: 0 1px 2px rgba(20,26,46,.06); transition: transform .25s, box-shadow .25s, border-color .25s; }
-    a.deck:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 14px 30px -16px rgba(20,26,46,.35); }
-    .num { font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 1.6rem; color: var(--accent); text-align: center; }
-    .title { font-weight: 600; color: var(--ink); }
-    .file { font-size: .8rem; color: var(--muted); }
-    .go { color: var(--muted); font-size: 1.2rem; transition: transform .25s, color .25s; }
-    a.deck:hover .go { transform: translateX(4px); color: var(--accent); }
-    .note { margin-top: 40px; font-size: .88rem; color: var(--muted); }
+    .lede { font-size: 1.08rem; margin: 0; max-width: 640px; }
+    .hero-logo { width: 132px; height: 132px; border-radius: 28px; object-fit: cover; box-shadow: 0 18px 40px -18px var(--shadow); border: 1px solid var(--line); transform: rotate(3deg); }
+    .objectives { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: obj; }
+    .objectives li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; counter-increment: obj; position: relative; }
+    .objectives li::before { content: "0" counter(obj); font-family: Newsreader, Georgia, serif; font-style: italic; color: var(--accent); font-size: 1.25rem; display: block; line-height: 1; margin-bottom: 8px; }
+    .objectives b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+    .objectives span { font-size: .88rem; color: var(--muted); line-height: 1.5; display: block; }
+    .obj-head { margin: 32px 0 0; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .obj-head + .objectives { margin-top: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+      color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 500; transition: border-color .2s, transform .2s, background .2s; }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .status { margin: 22px 0 0; font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+    .meter { flex: 0 0 160px; height: 6px; border-radius: 6px; background: var(--surface2); overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius: inherit; transition: width .8s ease; }
+
+    /* ---------- lecture stack ---------- */
+    .stack { list-style: none; margin: 40px 0 0; padding: 0 0 40vh; }
+    .unit { position: sticky; top: 0; z-index: 2; margin: 56px 0 8px; padding: 12px 0; font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--teal); background: linear-gradient(var(--bg) 70%, transparent); display: flex; align-items: center; gap: 12px; }
+    .unit::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .unit:first-child { margin-top: 8px; }
+    .lec { margin: 22px 0; --s: 1; --o: 1; transform: scale(var(--s)); opacity: var(--o); transform-origin: center; will-change: transform, opacity; transition: transform .18s linear, opacity .18s linear; }
+    .card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 22px; padding: 26px 28px; border-radius: 20px; background: var(--surface);
+      border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20,26,46,.06); transition: border-color .35s, box-shadow .35s; position: relative; overflow: hidden; }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(var(--teal), var(--accent)); opacity: 0; transition: opacity .35s; }
+    .lec.focus .card { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 30px 60px -30px var(--shadow); }
+    .lec.focus .card::before { opacity: 1; }
+    .num { font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 2.6rem; line-height: .9; color: var(--accent); }
+    .num small { display: block; font-family: Inter, sans-serif; font-style: normal; font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .lec h2 { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 1.6rem; line-height: 1.15; color: var(--ink); margin: 0; }
+    .lec h2 a { text-decoration: none; }
+    .lec h2 a:hover { color: var(--accent); }
+    .sub { color: var(--teal); font-size: .92rem; margin: 4px 0 10px; }
+    .sum { margin: 0; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+    .row .label { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+    .soon { font-size: .82rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 6px 14px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; padding: 5px 12px; border-radius: 999px; text-decoration: none;
+      background: var(--tealsoft); color: var(--teal); border: 1px solid transparent; transition: border-color .2s, background .2s; }
+    a.chip:hover { border-color: var(--teal); }
+    .chip svg { width: 14px; height: 14px; }
+    .chip.quiz { background: var(--soft); color: var(--accent); }
+    a.chip.quiz:hover { border-color: var(--accent); }
+    span.chip.quiz { opacity: .55; }
+    .note { margin: 0 0 80px; font-size: .88rem; color: var(--muted); text-align: center; }
     .note a { color: var(--teal); }
-    .skeleton { height: 76px; border-radius: 14px; background: linear-gradient(90deg, var(--surface), var(--bg), var(--surface)); background-size: 200% 100%; animation: sh 1.4s infinite; }
+    .skeleton { height: 180px; border-radius: 20px; margin: 22px 0; background: linear-gradient(90deg, var(--surface), var(--bg), var(--surface)); background-size: 200% 100%; animation: sh 1.4s infinite; }
     @keyframes sh { to { background-position: -200% 0; } }
+
+    /* Plain list used when there is no course.json */
+    .plain .card { grid-template-columns: 56px minmax(0, 1fr); padding: 18px 22px; }
+    .plain .num { font-size: 1.8rem; }
+
+    @media (max-width: 720px) {
+      header.hero { grid-template-columns: 1fr; }
+      .hero-logo { width: 84px; height: 84px; border-radius: 20px; order: -1; }
+      .objectives { grid-template-columns: 1fr; }
+      .card { grid-template-columns: 1fr; gap: 10px; padding: 22px 20px; }
+      .num { font-size: 2rem; }
+      .num small { display: inline; margin-right: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .lec { transform: none !important; opacity: 1 !important; transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow" id="course">Course</div>
-    <h1>Lecture <em>slides</em></h1>
-    <p class="sub">Interactive slide decks. Press <kbd>F</kbd> for full screen and <kbd>S</kbd> for speaker view.</p>
-    <ol id="decks"><li class="skeleton"></li><li class="skeleton"></li></ol>
+  <div class="wrap">
+    <nav class="bar">
+      <a href="https://lixiangxu.github.io/courses.html" id="back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        All teaching
+      </a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+
+    <header class="hero" id="hero">
+      <div>
+        <div class="eyebrow" id="course">Course</div>
+        <h1 id="h1">Lecture <em>slides</em></h1>
+        <p class="lede" id="lede">Interactive slide decks. Press <kbd>F</kbd> for full screen and <kbd>S</kbd> for speaker view.</p>
+      </div>
+    </header>
+
+    <ol class="stack" id="decks"><li class="skeleton"></li><li class="skeleton"></li></ol>
     <p class="note" id="note"></p>
-  </main>
+  </div>
+
   <script>
+    document.getElementById("theme").addEventListener("click", () => {
+      const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("theme", t); } catch (e) {}
+    });
+
     (async () => {
       // Work out owner / repo / folder from this page's own address:
       // https://<owner>.github.io/<repo>/<course>/slides/
@@ -60,15 +164,124 @@
       const repo = parts[0];
       const folder = parts.slice(1).join("/");
       const course = parts.length > 2 ? parts[parts.length - 2] : repo;
-      const courseName = course.replace(/[-_]/g, " ");
-      document.getElementById("course").textContent = courseName;
-      document.title = `${courseName} · Slides`;
       const repoUrl = `https://github.com/${owner}/${repo}/tree/main/${folder}`;
-      const list = document.getElementById("decks");
-      const note = document.getElementById("note");
+      const $ = (id) => document.getElementById(id);
+      const list = $("decks");
+      const note = $("note");
       note.innerHTML = `Source files are on <a href="${repoUrl}">GitHub</a>.`;
 
-      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const pad = (n) => String(n).padStart(2, "0");
+      const ICON = {
+        slides: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+        lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+        quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.7-.8 1.2V14M12 17.5v.01"/></svg>',
+        doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+      };
+
+      /* ---------- scroll focus: the card nearest the middle of the screen is full size, neighbours shrink and dim ---------- */
+      function focusOnScroll() {
+        const cards = [...list.querySelectorAll(".lec")];
+        if (!cards.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          const mid = innerHeight * 0.48;
+          let best = null, bestD = Infinity;
+          for (const el of cards) {
+            const r = el.getBoundingClientRect();
+            const d = Math.abs(r.top + r.height / 2 - mid);
+            if (d < bestD) { bestD = d; best = el; }
+            const k = Math.min(d / (innerHeight * 0.6), 1);   // 0 at the centre, 1 far away
+            el.style.setProperty("--s", (1 - 0.1 * k).toFixed(3));
+            el.style.setProperty("--o", (1 - 0.62 * k).toFixed(3));
+          }
+          cards.forEach((el) => el.classList.toggle("focus", el === best));
+        };
+        const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("resize", onScroll);
+        update();
+      }
+
+      /* ---------- with a course manifest ---------- */
+      let manifest = null;
+      try {
+        const r = await fetch("../course.json", { cache: "no-cache" });
+        if (r.ok) manifest = await r.json();
+      } catch (e) { /* no manifest: fall back below */ }
+
+      if (manifest) {
+        const m = manifest;
+        document.title = `${m.code} · ${m.title} · Slides`;
+        $("course").textContent = [m.code, m.term, m.institution].filter(Boolean).join(" · ");
+        const words = m.title.split(" ");
+        $("h1").innerHTML = words.length > 1 ? `${esc(words.slice(0, -1).join(" "))} <em>${esc(words.at(-1))}</em>` : `<em>${esc(m.title)}</em>`;
+        $("lede").textContent = m.summary || "";
+        const L = m.links || {};
+        const hero = $("hero").firstElementChild;
+        hero.insertAdjacentHTML("beforeend", `
+          ${m.objectives?.length ? `<p class="obj-head">Learning objectives</p><ol class="objectives">${m.objectives.map((o) => `<li><b>${esc(o.title)}</b><span>${esc(o.text)}</span></li>`).join("")}</ol>` : ""}
+          <div class="actions">
+            ${L.syllabusSlides ? `<a class="btn primary" href="../${esc(L.syllabusSlides)}">${ICON.slides}Syllabus slides</a>` : ""}
+            ${L.syllabusPdf ? `<a class="btn" href="../${esc(L.syllabusPdf)}">${ICON.doc}Syllabus (PDF)</a>` : ""}
+            ${L.labs ? `<a class="btn" href="${esc(L.labs)}">${ICON.lab}All labs</a>` : ""}
+          </div>
+          <div class="status"><span class="meter"><i id="meter"></i></span><span id="posted"></span></div>`);
+        if (L.home) $("back").href = L.home;
+        const logo = new Image();
+        logo.className = "hero-logo"; logo.alt = ""; logo.src = "../logo.png";
+        logo.onerror = () => logo.remove();
+        $("hero").appendChild(logo);
+
+        // Which decks are posted? A HEAD request per file (no API rate limit).
+        const lectures = (m.lectures || []).slice().sort((a, b) => a.n - b.n);
+        const posted = await Promise.all(lectures.map((l) =>
+          fetch(encodeURIComponent(l.file), { method: "HEAD", cache: "no-cache" }).then((r) => r.ok).catch(() => false)));
+        const count = posted.filter(Boolean).length;
+        $("posted").textContent = `${count} of ${lectures.length} lectures posted`;
+        requestAnimationFrame(() => ($("meter").style.width = `${(100 * count) / Math.max(lectures.length, 1)}%`));
+
+        const labUrl = (id) => (m.labUrl || "").replace("{id}", encodeURIComponent(id));
+        let unit = null;
+        list.innerHTML = lectures.map((l, i) => {
+          const on = posted[i];
+          const href = encodeURIComponent(l.file);
+          const head = l.unit && l.unit !== unit ? `<li class="unit">${esc((unit = l.unit))}</li>` : "";
+          const quizzes = (l.quizzes || []).map((q, k) => {
+            const label = /^quick/i.test(q.title) ? "Quick quiz" : (q.title.match(/^Quiz\s*\d+/i) || [`Quiz ${k + 1}`])[0];
+            const tip = esc(q.title.replace(/^(Quick )?Quiz\s*\d*:\s*/i, ""));
+            return on ? `<a class="chip quiz" href="${href}#/${esc(q.slide)}" title="${tip}">${ICON.quiz}${esc(label)}</a>`
+                      : `<span class="chip quiz" title="${tip} (available when the slides are posted)">${ICON.quiz}${esc(label)}</span>`;
+          }).join("");
+          return `${head}
+          <li class="lec" id="lec-${l.n}">
+            <article class="card">
+              <div class="num"><small>Lecture</small>${pad(l.n)}</div>
+              <div>
+                <h2>${on ? `<a href="${href}">${esc(l.title)}</a>` : esc(l.title)}</h2>
+                ${l.subtitle ? `<p class="sub">${esc(l.subtitle)}</p>` : ""}
+                <p class="sum">${esc(l.summary)}</p>
+                <div class="row">
+                  ${on ? `<a class="btn primary" href="${href}">${ICON.slides}Open slides</a>` : `<span class="soon">Slides coming soon</span>`}
+                  ${(l.labs || []).map((b) => `<a class="chip" href="${esc(b.url || labUrl(b.id))}">${ICON.lab}${esc(b.label)}</a>`).join("")}
+                </div>
+                ${quizzes ? `<div class="row"><span class="label">Quizzes</span>${quizzes}</div>` : ""}
+              </div>
+            </article>
+          </li>`;
+        }).join("");
+        note.innerHTML = `In a deck, press <kbd>F</kbd> for full screen. Source files are on <a href="${repoUrl}">GitHub</a>.`;
+        focusOnScroll();
+        if (location.hash) $(location.hash.slice(1))?.scrollIntoView({ block: "center", behavior: "instant" });
+        return;
+      }
+
+      /* ---------- fallback: no manifest, list every deck in this folder ---------- */
+      const courseName = course.replace(/[-_]/g, " ");
+      $("course").textContent = courseName;
+      document.title = `${courseName} · Slides`;
+      list.classList.add("plain");
       const prettyName = (f) => f.replace(/\.html$/, "").replace(/^lec(?:ture)?[\s_-]*(\d+)[\s_-]*/i, "Lecture $1 · ").replace(/[_-]+/g, " ");
 
       // Read a deck's <title> without downloading the whole (often very large) file.
@@ -84,8 +297,8 @@
             const { value, done } = await reader.read();
             if (done) break;
             text += dec.decode(value, { stream: true });
-            const m = text.match(/<title>([^<]*)<\/title>/i);
-            if (m) { ctl.abort(); return m[1].trim(); }
+            const mt = text.match(/<title>([^<]*)<\/title>/i);
+            if (mt) { ctl.abort(); return mt[1].trim(); }
           }
         } catch (e) { /* fall back to the file name */ }
         ctl.abort();
@@ -102,7 +315,6 @@
         note.innerHTML = `The slide list couldn't be loaded right now. Browse the decks on <a href="${repoUrl}">GitHub</a>.`;
         return;
       }
-
       files.sort((a, b) => {
         const syl = (n) => (/syllab/i.test(n) ? 0 : 1);
         return syl(a) - syl(b) || a.localeCompare(b, undefined, { numeric: true });
@@ -110,12 +322,11 @@
       if (!files.length) { list.innerHTML = ""; note.textContent = "No slide decks have been posted yet."; return; }
 
       list.innerHTML = files.map((f, i) => `
-        <li><a class="deck" href="${encodeURIComponent(f)}">
-          <span class="num">${/syllab/i.test(f) ? "§" : String(i + (/syllab/i.test(files[0]) ? 0 : 1)).padStart(2, "0")}</span>
-          <span><span class="title" data-file="${esc(f)}">${esc(prettyName(f))}</span><br><span class="file">${esc(f)}</span></span>
-          <span class="go" aria-hidden="true">→</span>
+        <li class="lec"><a class="card" href="${encodeURIComponent(f)}" style="text-decoration:none">
+          <span class="num">${/syllab/i.test(f) ? "§" : pad(i + (/syllab/i.test(files[0]) ? 0 : 1))}</span>
+          <span><h2 data-file="${esc(f)}">${esc(prettyName(f))}</h2><span class="sub">${esc(f)}</span></span>
         </a></li>`).join("");
-
+      focusOnScroll();
       files.forEach(async (f) => {
         const t = await readTitle(encodeURIComponent(f));
         if (t) list.querySelector(`[data-file="${CSS.escape(f)}"]`).textContent = t;
