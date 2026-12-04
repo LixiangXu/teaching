@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slides</title>
+  <link rel="icon" type="image/png" href="https://lixiangxu.github.io/assets/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap">
+  <!--
+    Slide index for one course folder. It lists every .html deck in this folder automatically
+    (via the GitHub API), so a newly rendered Quarto deck appears here once it's pushed.
+    The same file works in any course's slides/ folder: copy it as is.
+    Order: the syllabus first, then the other decks by file name (Lec01, Lec02, ...).
+  -->
+  <style>
+    :root { --bg:#f7f4ee; --surface:#fffdf9; --ink:#141a2e; --ink2:#3a4157; --muted:#6b7085; --line:rgba(20,26,46,.1); --accent:#a8772f; --soft:rgba(168,119,47,.12); --teal:#2c6a6e; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0c1020; --surface:#151b30; --ink:#ece7dc; --ink2:#c5c2bb; --muted:#8f93a6; --line:rgba(236,231,220,.1); --accent:#d9a75a; --soft:rgba(217,167,90,.14); --teal:#6fb7b8; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 Inter, system-ui, sans-serif; color: var(--ink2); background: var(--bg);
+      background-image: radial-gradient(900px 500px at 90% -10%, var(--soft), transparent 60%); min-height: 100vh; }
+    main { max-width: 780px; margin: 0 auto; padding: 64px 24px 80px; }
+    .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+    h1 { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--ink); margin: 8px 0 6px; line-height: 1.1; }
+    h1 em { color: var(--accent); }
+    .sub { color: var(--muted); margin: 0 0 36px; }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    a.deck { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none;
+      box-shadow: 0 1px 2px rgba(20,26,46,.06); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    a.deck:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 14px 30px -16px rgba(20,26,46,.35); }
+    .num { font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 1.6rem; color: var(--accent); text-align: center; }
+    .title { font-weight: 600; color: var(--ink); }
+    .file { font-size: .8rem; color: var(--muted); }
+    .go { color: var(--muted); font-size: 1.2rem; transition: transform .25s, color .25s; }
+    a.deck:hover .go { transform: translateX(4px); color: var(--accent); }
+    .note { margin-top: 40px; font-size: .88rem; color: var(--muted); }
+    .note a { color: var(--teal); }
+    .skeleton { height: 76px; border-radius: 14px; background: linear-gradient(90deg, var(--surface), var(--bg), var(--surface)); background-size: 200% 100%; animation: sh 1.4s infinite; }
+    @keyframes sh { to { background-position: -200% 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow" id="course">Course</div>
+    <h1>Lecture <em>slides</em></h1>
+    <p class="sub">Interactive slide decks. Press <kbd>F</kbd> for full screen and <kbd>S</kbd> for speaker view.</p>
+    <ol id="decks"><li class="skeleton"></li><li class="skeleton"></li></ol>
+    <p class="note" id="note"></p>
+  </main>
+  <script>
+    (async () => {
+      // Work out owner / repo / folder from this page's own address:
+      // https://<owner>.github.io/<repo>/<course>/slides/
+      // (When previewed locally, fall back to this account and the first folder in the path.)
+      const onPages = location.hostname.endsWith(".github.io");
+      const owner = onPages ? location.hostname.split(".")[0] : "LixiangXu";
+      const parts = location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean);
+      const repo = parts[0];
+      const folder = parts.slice(1).join("/");
+      const course = parts.length > 2 ? parts[parts.length - 2] : repo;
+      const courseName = course.replace(/[-_]/g, " ");
+      document.getElementById("course").textContent = courseName;
+      document.title = `${courseName} · Slides`;
+      const repoUrl = `https://github.com/${owner}/${repo}/tree/main/${folder}`;
+      const list = document.getElementById("decks");
+      const note = document.getElementById("note");
+      note.innerHTML = `Source files are on <a href="${repoUrl}">GitHub</a>.`;
+
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const prettyName = (f) => f.replace(/\.html$/, "").replace(/^lec(?:ture)?[\s_-]*(\d+)[\s_-]*/i, "Lecture $1 · ").replace(/[_-]+/g, " ");
+
+      // Read a deck's <title> without downloading the whole (often very large) file
+      async function readTitle(url) {
+        const ctl = new AbortController();
+        try {
+          const r = await fetch(url, { signal: ctl.signal, headers: { Range: "bytes=0-32767" } });
+          const reader = r.body.getReader();
+          const dec = new TextDecoder();
+          let text = "";
+          while (text.length < 131072) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            text += dec.decode(value, { stream: true });
+            const m = text.match(/<title>([^<]*)<\/title>/i);
+            if (m) { ctl.abort(); return m[1].trim(); }
+          }
+        } catch (e) { /* fall back to the file name */ }
+        ctl.abort();
+        return null;
+      }
+
+      let files = [];
+      try {
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`);
+        if (!r.ok) throw new Error(r.status);
+        files = (await r.json()).filter((f) => f.type === "file" && /\.html?$/i.test(f.name) && !/^index\.html?$/i.test(f.name)).map((f) => f.name);
+      } catch (e) {
+        list.innerHTML = "";
+        note.innerHTML = `The slide list couldn't be loaded right now. Browse the decks on <a href="${repoUrl}">GitHub</a>.`;
+        return;
+      }
+
+      files.sort((a, b) => {
+        const syl = (n) => (/syllab/i.test(n) ? 0 : 1);
+        return syl(a) - syl(b) || a.localeCompare(b, undefined, { numeric: true });
+      });
+      if (!files.length) { list.innerHTML = ""; note.textContent = "No slide decks have been posted yet."; return; }
+
+      list.innerHTML = files.map((f, i) => `
+        <li><a class="deck" href="${encodeURIComponent(f)}">
+          <span class="num">${/syllab/i.test(f) ? "§" : String(i + (/syllab/i.test(files[0]) ? 0 : 1)).padStart(2, "0")}</span>
+          <span><span class="title" data-file="${esc(f)}">${esc(prettyName(f))}</span><br><span class="file">${esc(f)}</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a></li>`).join("");
+
+      files.forEach(async (f) => {
+        const t = await readTitle(encodeURIComponent(f));
+        if (t) list.querySelector(`[data-file="${CSS.escape(f)}"]`).textContent = t;
+      });
+    })();
+  </script>
+</body>
+</html>
