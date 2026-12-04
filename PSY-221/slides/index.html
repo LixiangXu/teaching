@@ -71,15 +71,16 @@
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const prettyName = (f) => f.replace(/\.html$/, "").replace(/^lec(?:ture)?[\s_-]*(\d+)[\s_-]*/i, "Lecture $1 · ").replace(/[_-]+/g, " ");
 
-      // Read a deck's <title> without downloading the whole (often very large) file
+      // Read a deck's <title> without downloading the whole (often very large) file.
+      // Quarto puts the title after the embedded styles, around 70–100 KB in, so ask for the first 256 KB.
       async function readTitle(url) {
         const ctl = new AbortController();
         try {
-          const r = await fetch(url, { signal: ctl.signal, headers: { Range: "bytes=0-32767" } });
+          const r = await fetch(url, { signal: ctl.signal, headers: { Range: "bytes=0-262143" } });
           const reader = r.body.getReader();
           const dec = new TextDecoder();
           let text = "";
-          while (text.length < 131072) {
+          while (text.length < 262144) {
             const { value, done } = await reader.read();
             if (done) break;
             text += dec.decode(value, { stream: true });
